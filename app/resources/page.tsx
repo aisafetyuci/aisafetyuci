@@ -150,23 +150,23 @@ export default function Resources() {
           <section className="mb-16">
             <h2 className="text-3xl text-brand font-semibold mb-3 text-center">Start here</h2>
             <p className="text-gray-600 text-center mb-8 max-w-2xl mx-auto">
-              <em>We're Not Ready for Superintelligence</em> is a walkthrough of the{' '}
+              In this five-minute video, Aric Floyd explains recursive self-improvement (AI systems building better AI systems), discusses{' '}
               <a
-                href="https://ai-2027.com/"
+                href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-brand font-medium hover:underline"
               >
-                <em>AI 2027</em>
-              </a>{' '}
-              scenario, one expert view of where things might be headed.
+                METR’s report on AI R&amp;D at Anthropic
+              </a>
+              , and argues for slowing AI development down.
             </p>
             <div className="max-w-4xl mx-auto">
               <div className="relative w-full rounded-2xl overflow-hidden border border-brand-border shadow-card bg-black" style={{ paddingTop: '56.25%' }}>
                 <iframe
                   className="absolute inset-0 w-full h-full"
-                  src="https://www.youtube-nocookie.com/embed/5KVDDfAkRgc"
-                  title="We're Not Ready for Superintelligence (AI in Context, 80,000 Hours)"
+                  src="https://www.youtube-nocookie.com/embed/iUrDib8uFVA"
+                  title="Something terrifying is happening in AI (AI in Focus with Aric Floyd, 80,000 Hours)"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
                 />

@@ -1,8 +1,8 @@
 ---
 title: Does METR's rewritten action monitor miss attacks the current one catches?
 summary: When METR tests AI agents, an AI monitor watches for harmful actions, and METR has a rewrite of that monitor waiting that cuts false alarms. We replay public recordings of AI agents carrying out attacks through both versions and find the attacks one catches and the other misses.
-status: open
-duration: Nov 20 to Dec 11, can extend
+status: closed
+duration: Starts winter quarter (Jan 2027), can extend
 team: 1–3 people
 skills: Python, parsing logs, and careful reading of transcripts
 commitment: 5–8 hrs/week

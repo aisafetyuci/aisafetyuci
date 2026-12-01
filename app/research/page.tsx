@@ -32,6 +32,21 @@ export default function ResearchIndex() {
   const closed = projects.filter((project) => !project.open)
   const deadline = upcomingResearchDeadline()
 
+  // Pitches stay open between rounds, so this card shows whether or not any project is open.
+  const ownIdeaCard = (
+    <li className="surface-card flex flex-col border-dashed p-6 sm:p-8">
+      <p className="text-sm font-semibold text-brand-accent">Your idea</p>
+      <h3 className="mt-1 text-xl font-semibold leading-snug text-brand">Have your own research idea?</h3>
+      <p className="mt-3 leading-relaxed text-gray-600">
+        If there&apos;s a question in AI safety you want to test but you lack the compute, mentorship or teammates, pitch it to us. If it&apos;s a real open question that fits a few weeks, we&apos;ll help you scope it, cover the compute, and (based on your preference) either put you on it with a mentor or open it to other members as a project.
+      </p>
+      <p className="mt-4 text-sm text-gray-600">Rolling: pitch anytime.{deadline && <> We review the first round on <time dateTime={deadline.date} className="font-semibold text-brand">{deadline.label}</time>, then ideas as they come in.</>}</p>
+      <div className="mt-6 flex flex-wrap gap-3 pt-1 sm:mt-auto sm:pt-6">
+        <Link href="/research/propose" className="button-primary w-full sm:w-auto">Pitch your idea <span aria-hidden="true">→</span></Link>
+      </div>
+    </li>
+  )
+
   return (
     <main className="min-h-screen bg-brand-wash">
       <div className="site-container pt-12 pb-2">
@@ -69,35 +84,25 @@ export default function ResearchIndex() {
                   </div>
                 </li>
               ))}
-              <li className="surface-card flex flex-col border-dashed p-6 sm:p-8">
-                <p className="text-sm font-semibold text-brand-accent">Your idea</p>
-                <h3 className="mt-1 text-xl font-semibold leading-snug text-brand">Have your own research idea?</h3>
-                <p className="mt-3 leading-relaxed text-gray-600">
-                  If there&apos;s a question in AI safety you want to test but you lack the compute, mentorship or teammates, pitch it to us. If it&apos;s a real open question that fits a few weeks, we&apos;ll help you scope it, cover the compute, and (based on your preference) either put you on it with a mentor or open it to other members as a project.
-                </p>
-                <p className="mt-4 text-sm text-gray-600">Rolling: pitch anytime.{deadline && <> We review the first round on <time dateTime={deadline.date} className="font-semibold text-brand">{deadline.label}</time>, then ideas as they come in.</>}</p>
-                <div className="mt-6 flex flex-wrap gap-3 pt-1 sm:mt-auto sm:pt-6">
-                  <Link href="/research/propose" className="button-primary w-full sm:w-auto">Pitch your idea <span aria-hidden="true">→</span></Link>
-                </div>
-              </li>
+              {ownIdeaCard}
             </ul>
           </section>
         ) : (
-          <div className="mx-auto max-w-3xl surface-card p-8 text-center sm:p-10">
-            <h2 className="text-2xl font-semibold text-brand">No projects are open right now</h2>
-            <p className="mx-auto mt-3 max-w-xl leading-relaxed text-gray-600">
-              New projects open each quarter. Join the <Link href="/discord" className="font-medium text-brand underline underline-offset-4">Discord</Link> to hear when they do.
-            </p>
-            <p className="mx-auto mt-3 max-w-xl leading-relaxed text-gray-600">
-              Have your own research idea? <Link href="/research/propose" className="font-medium text-brand underline underline-offset-4">Pitch it anytime</Link>.
-            </p>
-          </div>
+          <>
+            <div className="mx-auto max-w-3xl surface-card p-8 text-center sm:p-10">
+              <h2 className="text-2xl font-semibold text-brand">No projects are open right now</h2>
+              <p className="mx-auto mt-3 max-w-xl leading-relaxed text-gray-600">
+                New projects open each quarter. Join the <Link href="/discord" className="font-medium text-brand underline underline-offset-4">Discord</Link> to hear when they do.
+              </p>
+            </div>
+            <ul className="mx-auto mt-6 max-w-3xl">{ownIdeaCard}</ul>
+          </>
         )}
 
         <section aria-labelledby="how-heading" className="mt-14 surface-card p-6 sm:p-8">
           <h2 id="how-heading" className="text-2xl font-semibold text-brand">How it works</h2>
           <ul className="mt-5 grid gap-5 text-sm leading-relaxed text-gray-600 sm:grid-cols-2 lg:grid-cols-4">
-            <li><h3 className="font-semibold text-brand">Small teams, short projects</h3><p className="mt-1">Teams of 1–3 work from Nov 20 to Dec 11. Someone from our board acts as your mentor, with a weekly check-in (alongside your teammates, if you have any) plus updates throughout the week. A strong result can be extended.</p></li>
+            <li><h3 className="font-semibold text-brand">Small teams, short projects</h3><p className="mt-1">Teams of 1–3 work for a few weeks. Someone from our board acts as your mentor, with a weekly check-in (alongside your teammates, if you have any) plus updates throughout the week. A strong result can be extended.</p></li>
             <li><h3 className="font-semibold text-brand">A blog post at the end</h3><p className="mt-1">Each project ends in a post reviewed by our directors, with everyone on the team listed as an author. Null results get published too.</p></li>
             <li><h3 className="font-semibold text-brand">The club covers costs</h3><p className="mt-1">API credits and GPU time come from the club. You never pay out of pocket.</p></li>
             <li><h3 className="font-semibold text-brand">No experience needed</h3><p className="mt-1">We select on interest and how you think about the problem, not your resume. Each project lists the skills it uses.</p></li>
@@ -106,7 +111,7 @@ export default function ResearchIndex() {
 
         {closed.length > 0 && (
           <section aria-labelledby="closed-heading" className="mt-14">
-            <h2 id="closed-heading" className="text-2xl font-semibold text-brand">Past and closed projects</h2>
+            <h2 id="closed-heading" className="text-2xl font-semibold text-brand">Applications closed</h2>
             <ul className="mt-6 divide-y divide-gray-200 border-y border-gray-200">
               {closed.map((project) => (
                 <li key={project.slug}>

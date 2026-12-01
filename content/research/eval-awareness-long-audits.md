@@ -1,8 +1,8 @@
 ---
 title: Does a longer lead-up make a model more or less likely to notice it's being tested?
 summary: Models sometimes say in their reasoning that they're being tested, and that changes how they behave. Long safety audits might make this better or worse. We add routine work before the key moment of an audit and measure the difference directly.
-status: open
-duration: Nov 20 to Dec 11, can extend
+status: closed
+duration: Starts winter quarter (Jan 2027), can extend
 team: 1–3 people
 skills: Python (a small patch to an audit tool), and one person comfortable with logistic regression
 commitment: 4–7 hrs/week

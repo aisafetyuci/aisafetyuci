@@ -1,8 +1,8 @@
 ---
 title: Does capping the Assistant Axis still stop jailbreaks in mixture-of-experts and thinking models?
 summary: Researchers found a direction inside AI models that runs from "helpful assistant" to "not the assistant," and capping it cuts persona jailbreaks. They only tested standard models (with reasoning off). We test a mixture-of-experts model, with reasoning on.
-status: open
-duration: Nov 20 to Dec 11, can extend
+status: closed
+duration: Starts winter quarter (Jan 2027), can extend
 team: 1–3 people
 skills: PyTorch, and running jobs on rented cloud GPUs
 interestedNote: We prefer PyTorch experience, or alternatively just a willingness to learn fast.

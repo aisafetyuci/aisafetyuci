@@ -96,7 +96,7 @@ export default function GetInvolved() {
   const membership = programsByKey.membership
   const researchOpen = isResearchRoundOpen()
   const researchDeadline = upcomingResearchDeadline()
-  const contributeStep = researchOpen ? 4 : 3
+  const contributeStep = 4
   return (
     <main className="min-h-screen bg-brand-wash">
       <h1 className="sr-only">Get Involved</h1>
@@ -216,27 +216,32 @@ export default function GetInvolved() {
               </section>
             </li>
 
-            {researchOpen && (
-              <li className="relative sm:pl-20">
-                <StepMarker number={3} />
-                <section id="research" aria-labelledby="research-heading" className="overflow-hidden rounded-2xl border border-brand-border bg-white scroll-mt-24">
-                  <div className="p-5 sm:p-8 lg:p-10">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div>
-                        <h2 id="research-heading" className="text-2xl font-bold tracking-tight text-brand sm:text-3xl"><span aria-hidden="true" className="mr-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-soft text-brand align-middle text-sm sm:hidden">3</span>Research Projects</h2>
-                      </div>
-                      <StatusBadge status={{ label: 'Open for applications', tone: 'open' }} />
+            <li className="relative sm:pl-20">
+              <StepMarker number={3} />
+              <section id="research" aria-labelledby="research-heading" className="overflow-hidden rounded-2xl border border-brand-border bg-white scroll-mt-24">
+                <div className="p-5 sm:p-8 lg:p-10">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <h2 id="research-heading" className="text-2xl font-bold tracking-tight text-brand sm:text-3xl"><span aria-hidden="true" className="mr-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-soft text-brand align-middle text-sm sm:hidden">3</span>Research Projects</h2>
                     </div>
-                    <p className="mt-4 text-gray-600">Small teams of students working on open questions in technical AI safety. No research experience needed: we care most about your interest and how you think about the problem.</p>
-                    <div className="mt-7 flex flex-wrap items-center gap-3">
-                      <Link href="/research/apply" className="button-primary w-full sm:w-auto">Apply to projects <span aria-hidden="true">→</span></Link>
-                      <Link href="/research" className="button-secondary w-full sm:w-auto">See the projects</Link>
-                      {researchDeadline && <p className="text-sm text-gray-600 sm:ml-2">Apply by <time dateTime={researchDeadline.date} className="font-semibold text-brand">{researchDeadline.label}</time></p>}
-                    </div>
+                    <StatusBadge status={researchOpen ? { label: 'Open for applications', tone: 'open' } : { label: 'Applications Closed', tone: 'closed' }} />
                   </div>
-                </section>
-              </li>
-            )}
+                  <p className="mt-4 text-gray-600">Small teams of students working on open questions in technical AI safety. No research experience needed: we care most about your interest and how you think about the problem.</p>
+                  {!researchOpen && (
+                    <p className="mt-3 text-gray-600">Stay tuned: new research projects open each quarter. Join our <Link href="/discord" className="font-medium text-brand underline underline-offset-4">Discord</Link> to hear first. Have your own idea? Pitch it anytime.</p>
+                  )}
+                  <div className="mt-7 flex flex-wrap items-center gap-3">
+                    {researchOpen ? (
+                      <Link href="/research/apply" className="button-primary w-full sm:w-auto">Apply to projects <span aria-hidden="true">→</span></Link>
+                    ) : (
+                      <Link href="/research/propose" className="button-primary w-full sm:w-auto">Pitch your idea <span aria-hidden="true">→</span></Link>
+                    )}
+                    <Link href="/research" className="button-secondary w-full sm:w-auto">See the projects</Link>
+                    {researchOpen && researchDeadline && <p className="text-sm text-gray-600 sm:ml-2">Apply by <time dateTime={researchDeadline.date} className="font-semibold text-brand">{researchDeadline.label}</time></p>}
+                  </div>
+                </div>
+              </section>
+            </li>
 
             <li className="relative sm:pl-20">
               <StepMarker number={contributeStep} last />

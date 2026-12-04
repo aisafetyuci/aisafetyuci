@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { coffeeChats } from '../data/links'
-import { advisors, executiveBoard, organizers, teamMemberId, type TeamMember } from '../data/team'
+import { advisors, executiveBoard, organizers, programTeams, teamMemberId, type ProgramTeam, type TeamMember } from '../data/team'
 
 const pageTitle = 'Team'
 const pageDescription = "Meet the people behind AISCI — the students, researchers, and advisors working on AI safety at UC Irvine."
@@ -26,50 +26,82 @@ export const metadata: Metadata = {
   },
 }
 
-function PersonCard({ person }: { person: TeamMember }) {
-  const coffeeChat = coffeeChats.find((chat) => chat.fullName === person.name)
+function MemberName({ person }: { person: TeamMember }) {
+  if (!person.website) return <>{person.name}</>
   return (
-    <div id={teamMemberId(person.name)} className="surface-card flex flex-col items-center text-center p-6 w-full max-w-sm h-full">
-      <div className="flex w-40 h-40 items-center justify-center rounded-full overflow-hidden bg-gray-100 mb-4">
-        {person.image ? (
-          <Image
-            src={person.image}
-            alt={person.name}
-            width={192}
-            height={192}
-            className="w-full h-full object-cover"
-          />
-        ) : (
-          <span aria-hidden="true" className="text-5xl font-medium text-brand-accent">
-            {person.name.split(' ').map((part) => part[0]).join('')}
-          </span>
-        )}
+    <a
+      href={person.website}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={person.website.includes('linkedin.com/') ? `${person.name} on LinkedIn` : `${person.name}'s personal website`}
+      className="underline underline-offset-2 hover:text-gray-500 transition-colors"
+    >
+      {person.name}
+    </a>
+  )
+}
+
+function Initials({ name, className }: { name: string; className: string }) {
+  return (
+    <span aria-hidden="true" className={`font-medium text-brand-accent ${className}`}>
+      {name.split(' ').map((part) => part[0]).join('')}
+    </span>
+  )
+}
+
+// One card per program team: its board lead up top, the organizers who help run it below.
+function TeamCard({ team, lead, members }: { team: ProgramTeam; lead: TeamMember; members: TeamMember[] }) {
+  const coffeeChat = coffeeChats.find((chat) => chat.fullName === lead.name)
+  return (
+    <article aria-label={team} className="surface-card flex flex-col items-center text-center p-6 w-full max-w-sm h-full">
+      <h3 className="mb-5 text-sm font-semibold text-brand-accent">{team}</h3>
+      <div id={teamMemberId(lead.name)} className="flex flex-col items-center scroll-mt-24">
+        <div className="flex w-40 h-40 items-center justify-center rounded-full overflow-hidden bg-gray-100 mb-4">
+          {lead.image ? (
+            <Image src={lead.image} alt={lead.name} width={192} height={192} className="w-full h-full object-cover" />
+          ) : (
+            <Initials name={lead.name} className="text-5xl" />
+          )}
+        </div>
+        <h4 className="text-xl font-semibold text-brand">
+          <MemberName person={lead} />
+        </h4>
+        <p className="text-sm font-medium text-gray-500">{lead.role}</p>
+        <p className="mt-2 mb-3 rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-medium text-brand-accent">Board</p>
+        {lead.bio && <p className="text-gray-600 text-sm leading-relaxed">{lead.bio}</p>}
       </div>
-      <h3 className="text-xl font-semibold text-brand">
-        {person.website ? (
-          <a
-            href={person.website}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={person.website.includes('linkedin.com/') ? `${person.name} on LinkedIn` : `${person.name}'s personal website`}
-            className="underline underline-offset-2 hover:text-gray-500 transition-colors"
-          >
-            {person.name}
-          </a>
-        ) : (
-          person.name
-        )}
-      </h3>
-      <p className="text-sm font-medium text-gray-500 mb-3">{person.role}</p>
-      {person.bio && <p className="text-gray-600 text-sm leading-relaxed">{person.bio}</p>}
+      {members.length > 0 && (
+        <div className="mt-5 w-full border-t border-brand-border pt-4">
+          <p className="mb-3 text-xs font-medium text-gray-500">Team</p>
+          <ul className="space-y-3">
+            {members.map((member) => (
+              <li key={member.name} id={teamMemberId(member.name)} className="flex items-center gap-3 text-left scroll-mt-24">
+                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-gray-100">
+                  {member.image ? (
+                    <Image src={member.image} alt={member.name} width={96} height={96} className="h-full w-full object-cover" />
+                  ) : (
+                    <Initials name={member.name} className="text-base" />
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <h4 className="text-sm font-semibold text-brand">
+                    <MemberName person={member} />
+                  </h4>
+                  <p className="text-xs text-gray-500">{member.role}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {coffeeChat && (
         <div className="mt-auto w-full pt-5">
-          <a href={coffeeChat.url} target="_blank" rel="noopener noreferrer" aria-label={`Book a coffee chat with ${person.name}`} className="button-secondary w-full">
+          <a href={coffeeChat.url} target="_blank" rel="noopener noreferrer" aria-label={`Book a coffee chat with ${lead.name}`} className="button-secondary w-full">
             Book a coffee chat <span aria-hidden="true">↗</span>
           </a>
         </div>
       )}
-    </div>
+    </article>
   )
 }
 
@@ -104,26 +136,6 @@ function AdvisorCard({ person }: { person: TeamMember }) {
   )
 }
 
-function Section({ title, members, emptyMessage, fiveAcross = false }: { title: string; members: TeamMember[]; emptyMessage?: string; fiveAcross?: boolean }) {
-  if (members.length === 0 && !emptyMessage) return null
-  return (
-    <section className="mb-16">
-      <h2 className="text-3xl font-semibold text-brand mb-10 text-center">{title}</h2>
-      {members.length === 0 ? (
-        <p className="text-center text-gray-500">{emptyMessage}</p>
-      ) : (
-        <div className={fiveAcross ? 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5' : 'flex flex-wrap justify-center gap-12'}>
-          {members.map((person) => (
-            <div key={person.name} className={fiveAcross ? 'flex min-w-0 justify-center' : 'flex justify-center w-full sm:w-[calc(50%-1.5rem)] lg:w-[calc(33.333%-2rem)] xl:w-[calc(25%-2.25rem)]'}>
-              <PersonCard person={person} />
-            </div>
-          ))}
-        </div>
-      )}
-    </section>
-  )
-}
-
 export default function Team() {
   return (
     <main className="min-h-screen bg-brand-wash">
@@ -134,8 +146,23 @@ export default function Team() {
       </div>
 
       <div className="site-container pt-12 pb-16">
-        <Section title="Executive Board" members={executiveBoard} />
-        <Section title="Organizers" members={organizers} fiveAcross emptyMessage="Organizing team to be announced." />
+        <section aria-labelledby="teams-heading" className="mb-16">
+          <h2 id="teams-heading" className="text-3xl font-semibold text-brand mb-3 text-center">Our Teams</h2>
+          <p className="mx-auto mb-10 max-w-2xl text-center text-gray-600">
+            Each team is led by a member of our board, with organizers who help run its work.
+          </p>
+          <div className="flex flex-wrap justify-center gap-12">
+            {programTeams.map((team) => {
+              const lead = executiveBoard.find((member) => member.team === team)
+              if (!lead) return null
+              return (
+                <div key={team} className="flex justify-center w-full sm:w-[calc(50%-1.5rem)] xl:w-[calc(25%-2.25rem)]">
+                  <TeamCard team={team} lead={lead} members={organizers.filter((member) => member.team === team)} />
+                </div>
+              )
+            })}
+          </div>
+        </section>
         <section aria-labelledby="advisors-heading" className="mb-16">
           <h2 id="advisors-heading" className="text-3xl font-semibold text-brand mb-10 text-center">Advisors</h2>
           <div className="grid gap-6 xl:grid-cols-2">

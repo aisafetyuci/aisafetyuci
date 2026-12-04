@@ -13,6 +13,7 @@ Experts broadly expect rapid progress in AI to continue, potentially surpassing 
 - Book a coffee chat with Ivan: https://cal.com/ivanshishkin/quick-chat
 - Book a coffee chat with Prema: https://cal.com/prema-suthaharan/coffee
 - Book a coffee chat with Swaraag: https://cal.com/swaraag
+- Book a coffee chat with Ali: https://cal.com/alieldaoushy/15min
 - [Apply](https://aisafetyuci.org/get-involved) to a program
 - Subscribe to the #opportunities channel
 

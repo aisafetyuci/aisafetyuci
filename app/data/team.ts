@@ -9,12 +9,24 @@ export interface TeamMember {
   image?: string
   website?: string
   linkedin?: string
+  // Program team this person belongs to; /team groups cards by it.
+  team?: ProgramTeam
 }
+
+// Program teams, in the order /team shows them. Each is led by one board member.
+export const programTeams = [
+  'Operations and Communications',
+  'Fellowship and Education',
+  'Events, Marketing, and Community',
+  'Incubator and Research',
+] as const
+export type ProgramTeam = (typeof programTeams)[number]
 
 export const executiveBoard: TeamMember[] = [
   {
     name: 'Dominic Mascetti',
     role: 'Fellowship Lead',
+    team: 'Fellowship and Education',
     bio: 'Dominic leads AISCI’s Fellowship and Education team and helps fellows find their next steps in AI safety. His interests include AI governance, field strategy, and writing.',
     image: '/images/team/dominic-mascetti.jpg',
     website: 'https://dominicmascetti.com/',
@@ -22,6 +34,7 @@ export const executiveBoard: TeamMember[] = [
   {
     name: 'Prema Suthaharan',
     role: 'Events Lead',
+    team: 'Events, Marketing, and Community',
     bio: 'Prema is an AI/ML engineering intern at Optum, with past internships at Medtronic and KPMG. She leads AISCI’s Events, Marketing, and Community team. She was previously events director and facilitator for AISCI.',
     image: '/images/team/prema-suthaharan.jpg',
     website: 'https://premasuthaharan.com/',
@@ -29,6 +42,7 @@ export const executiveBoard: TeamMember[] = [
   {
     name: 'Ivan Shishkin',
     role: 'Operations Lead',
+    team: 'Operations and Communications',
     bio: 'Ivan is an honors CS student and a part-time software engineer. He leads AISCI’s Operations and Communications team. Previously, he researched AI literacy at the Digital Learning Lab.',
     image: '/images/team/ivan-shishkin.jpg',
     website: 'https://www.ivanshishkin.com/',
@@ -36,6 +50,7 @@ export const executiveBoard: TeamMember[] = [
   {
     name: 'Swaraag Sistla',
     role: 'Incubator Lead',
+    team: 'Incubator and Research',
     bio: 'Swaraag is working on building value generalization into current LLMs. He leads AISCI’s Incubator and Research team and its technical research initiatives.',
     image: '/images/team/swaraag-sistla.jpg',
     website: 'https://www.linkedin.com/in/swaraagsistla',
@@ -71,8 +86,17 @@ export const advisors: TeamMember[] = [
 
 export const organizers: TeamMember[] = [
   {
+    name: 'Ali Eldaoushy',
+    role: 'Policy Fellowship Lead',
+    team: 'Fellowship and Education',
+    bio: 'Ali is a CS student specializing in Intelligent Systems and works as a software engineer. He previously worked on WebReg at UCI’s Office of Information Technology and in online e-commerce. He leads AISCI’s Policy Fellowship.',
+    image: '/images/team/ali-eldaoushy.jpg',
+    website: 'https://alieldaoushy.com/',
+  },
+  {
     name: 'Avanish Davuluri',
-    role: 'Organizer',
+    role: 'Incubator Organizer',
+    team: 'Incubator and Research',
     image: '/images/team/avanish-davuluri.jpg',
     website: 'https://www.linkedin.com/in/avanish-davuluri-710a422a7/',
   },

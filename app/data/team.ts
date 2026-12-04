@@ -71,40 +71,16 @@ export const advisors: TeamMember[] = [
 
 export const organizers: TeamMember[] = [
   {
-    name: 'Zoey Chen',
-    role: 'Organizer',
-    image: '/images/team/zoey-chen.png',
-    website: 'https://www.linkedin.com/in/zoey--chen/',
-  },
-  {
-    name: 'Cole Saldanha',
-    role: 'Organizer',
-    image: '/images/team/cole-saldanha.png',
-    website: 'https://www.linkedin.com/in/cole-saldanha/',
-  },
-  {
     name: 'Avanish Davuluri',
     role: 'Organizer',
     image: '/images/team/avanish-davuluri.jpg',
     website: 'https://www.linkedin.com/in/avanish-davuluri-710a422a7/',
   },
-  {
-    name: 'Boris C.',
-    role: 'Organizer',
-    image: '/images/team/boris-c.jpg',
-    website: 'https://www.linkedin.com/in/boris-c-a18955268/',
-  },
-  {
-    name: 'Hailey Chen',
-    role: 'Organizer',
-    image: '/images/team/hailey-chen.jpg',
-    website: 'https://www.linkedin.com/in/haileychen6/',
-  },
 ]
 
 export const allTeamMembers: TeamMember[] = [...executiveBoard, ...organizers, ...advisors]
 
-// Anchor id for a member's card on /team (e.g. "Boris C." -> "boris-c").
+// Anchor id for a member's card on /team (e.g. "Ivan Shishkin" -> "ivan-shishkin").
 export function teamMemberId(name: string) {
   return name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
 }

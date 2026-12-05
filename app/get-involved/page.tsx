@@ -27,7 +27,7 @@ function StepMarker({ number, last = false }: { number: number; last?: boolean }
 }
 
 const pageTitle = 'Get Involved'
-const pageDescription = 'Explore our Intro Fellowship and Membership programs. Join AI safety reading groups and research at UC Irvine.'
+const pageDescription = 'Explore AI safety opportunities at UC Irvine, including our Technical Intro Fellowship, Membership, Policy Fellowship, and Research Projects.'
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -96,7 +96,7 @@ export default function GetInvolved() {
   const membership = programsByKey.membership
   const researchOpen = isResearchRoundOpen()
   const researchDeadline = upcomingResearchDeadline()
-  const contributeStep = 4
+  const contributeStep = 5
   return (
     <main className="min-h-screen bg-brand-wash">
       <h1 className="sr-only">Get Involved</h1>
@@ -218,11 +218,31 @@ export default function GetInvolved() {
 
             <li className="relative sm:pl-20">
               <StepMarker number={3} />
+              <section id="policy-fellowship" aria-labelledby="policy-fellowship-heading" className="overflow-hidden rounded-2xl border border-brand-border bg-white scroll-mt-24">
+                <div className="p-5 sm:p-8 lg:p-10">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <h2 id="policy-fellowship-heading" className="text-2xl font-bold tracking-tight text-brand sm:text-3xl"><span aria-hidden="true" className="mr-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-soft text-brand align-middle text-sm sm:hidden">3</span>Policy Fellowship</h2>
+                    <StatusBadge status={{ label: 'Applications open until Jan 2', tone: 'open' }} />
+                  </div>
+                  <p className="mt-4 text-gray-600">An eight-week introduction to AI policy and frontier AI governance. Spend six weeks building a capstone through short readings and hands-on exercises, then two weeks reviewing and testing your work and exploring career paths in AI safety.</p>
+                  <p className="mt-3 text-gray-600">Students from all majors are welcome. Fellows are expected to complete the <a href="#intro-fellowship" className="font-medium text-brand underline underline-offset-4">Technical Intro Fellowship</a> first. Exceptions may be considered.</p>
+                  <p className="mt-3 text-sm text-gray-600">Tentatively meets Wednesdays from 5–7 PM.</p>
+                  <div className="mt-7 flex flex-wrap items-center gap-3">
+                    <a href="https://airtable.com/appKZNlVqsXmdMztH/pagfHdhRT0qctE7so/form" target="_blank" rel="noopener noreferrer" className="button-primary w-full sm:w-auto">
+                      Apply to be a Fellow <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+              </section>
+            </li>
+
+            <li className="relative sm:pl-20">
+              <StepMarker number={4} />
               <section id="research" aria-labelledby="research-heading" className="overflow-hidden rounded-2xl border border-brand-border bg-white scroll-mt-24">
                 <div className="p-5 sm:p-8 lg:p-10">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <h2 id="research-heading" className="text-2xl font-bold tracking-tight text-brand sm:text-3xl"><span aria-hidden="true" className="mr-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-soft text-brand align-middle text-sm sm:hidden">3</span>Research Projects</h2>
+                      <h2 id="research-heading" className="text-2xl font-bold tracking-tight text-brand sm:text-3xl"><span aria-hidden="true" className="mr-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-soft text-brand align-middle text-sm sm:hidden">4</span>Research Projects</h2>
                     </div>
                     <StatusBadge status={researchOpen ? { label: 'Open for applications', tone: 'open' } : { label: 'Applications Closed', tone: 'closed' }} />
                   </div>

@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { coffeeChats } from '../data/links'
-import { advisors, executiveBoard, organizers, programTeams, teamMemberId, type ProgramTeam, type TeamMember } from '../data/team'
+import { advisors, executiveBoard, organizers, programTeams, teamMemberId, type TeamMember } from '../data/team'
 
 const pageTitle = 'Team'
 const pageDescription = "Meet the people behind AISCI — the students, researchers, and advisors working on AI safety at UC Irvine."
@@ -49,58 +49,37 @@ function Initials({ name, className }: { name: string; className: string }) {
   )
 }
 
-// One card per program team: its board lead up top, the organizers who help run it below.
-function TeamCard({ team, lead, members }: { team: ProgramTeam; lead: TeamMember; members: TeamMember[] }) {
-  const coffeeChat = coffeeChats.find((chat) => chat.fullName === lead.name)
+function MemberProfile({ person, isLead = false }: { person: TeamMember; isLead?: boolean }) {
+  const coffeeChat = coffeeChats.find((chat) => chat.fullName === person.name)
+
   return (
-    <article aria-label={team} className="surface-card flex flex-col items-center text-center p-6 w-full max-w-sm h-full">
-      <h3 className="mb-5 text-sm font-semibold text-brand-accent">{team}</h3>
-      <div id={teamMemberId(lead.name)} className="flex flex-col items-center scroll-mt-24">
-        <div className="flex w-40 h-40 items-center justify-center rounded-full overflow-hidden bg-gray-100 mb-4">
-          {lead.image ? (
-            <Image src={lead.image} alt={lead.name} width={192} height={192} className="w-full h-full object-cover" />
-          ) : (
-            <Initials name={lead.name} className="text-5xl" />
-          )}
-        </div>
-        <h4 className="text-xl font-semibold text-brand">
-          <MemberName person={lead} />
-        </h4>
-        <p className="text-sm font-medium text-gray-500">{lead.role}</p>
-        <p className="mt-2 mb-3 rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-medium text-brand-accent">Board</p>
-        {lead.bio && <p className="text-gray-600 text-sm leading-relaxed">{lead.bio}</p>}
+    <div id={teamMemberId(person.name)} className="flex flex-col items-center scroll-mt-24">
+      <div className={`mb-4 flex items-center justify-center overflow-hidden rounded-full bg-gray-100 ${isLead ? 'h-40 w-40' : 'h-28 w-28'}`}>
+        {person.image ? (
+          <Image src={person.image} alt={person.name} width={320} height={320} className="h-full w-full object-cover" />
+        ) : (
+          <Initials name={person.name} className={isLead ? 'text-5xl' : 'text-3xl'} />
+        )}
       </div>
-      {members.length > 0 && (
-        <div className="mt-5 w-full border-t border-brand-border pt-4">
-          <p className="mb-3 text-xs font-medium text-gray-500">Team</p>
-          <ul className="space-y-3">
-            {members.map((member) => (
-              <li key={member.name} id={teamMemberId(member.name)} className="flex items-center gap-3 text-left scroll-mt-24">
-                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-gray-100">
-                  {member.image ? (
-                    <Image src={member.image} alt={member.name} width={96} height={96} className="h-full w-full object-cover" />
-                  ) : (
-                    <Initials name={member.name} className="text-base" />
-                  )}
-                </div>
-                <div className="min-w-0">
-                  <h4 className="text-sm font-semibold text-brand">
-                    <MemberName person={member} />
-                  </h4>
-                  <p className="text-xs text-gray-500">{member.role}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <h3 className={`font-semibold text-brand ${isLead ? 'text-xl' : 'text-lg'}`}>
+        <MemberName person={person} />
+      </h3>
+      <p className="text-sm font-medium text-gray-500">{person.role}</p>
+      {person.bio && <p className="mt-3 text-sm leading-relaxed text-gray-600">{person.bio}</p>}
       {coffeeChat && (
-        <div className="mt-auto w-full pt-5">
-          <a href={coffeeChat.url} target="_blank" rel="noopener noreferrer" aria-label={`Book a coffee chat with ${lead.name}`} className="button-secondary w-full">
-            Book a coffee chat <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+        <a href={coffeeChat.url} target="_blank" rel="noopener noreferrer" aria-label={`Book a chat with ${person.name}`} className="button-secondary mt-4">
+          {isLead ? 'Book a coffee chat' : 'Book a chat'} <span aria-hidden="true">↗</span>
+        </a>
       )}
+    </div>
+  )
+}
+
+function TeamCard({ person, isLead = false }: { person: TeamMember; isLead?: boolean }) {
+  return (
+    <article className="surface-card flex h-full w-full max-w-sm flex-col items-center p-6 text-center">
+      {person.team && <p className="mb-5 text-sm font-semibold text-brand-accent">{person.team}</p>}
+      <MemberProfile person={person} isLead={isLead} />
     </article>
   )
 }
@@ -146,21 +125,19 @@ export default function Team() {
       </div>
 
       <div className="site-container pt-12 pb-16">
-        <section aria-labelledby="teams-heading" className="mb-16">
-          <h2 id="teams-heading" className="text-3xl font-semibold text-brand mb-3 text-center">Our Teams</h2>
-          <p className="mx-auto mb-10 max-w-2xl text-center text-gray-600">
-            Each team is led by a member of our board, with organizers who help run its work.
-          </p>
-          <div className="flex flex-wrap justify-center gap-12">
+        <section aria-labelledby="board-heading" className="mb-16">
+          <h2 id="board-heading" className="mb-10 text-center text-3xl font-semibold text-brand">Executive Board</h2>
+          <div className="grid justify-items-center gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {programTeams.map((team) => {
-              const lead = executiveBoard.find((member) => member.team === team)
-              if (!lead) return null
-              return (
-                <div key={team} className="flex justify-center w-full sm:w-[calc(50%-1.5rem)] xl:w-[calc(25%-2.25rem)]">
-                  <TeamCard team={team} lead={lead} members={organizers.filter((member) => member.team === team)} />
-                </div>
-              )
+              const lead = executiveBoard.find((person) => person.team === team)
+              return lead && <TeamCard key={lead.name} person={lead} isLead />
             })}
+          </div>
+        </section>
+        <section aria-labelledby="organizers-heading" className="mb-16">
+          <h2 id="organizers-heading" className="mb-10 text-center text-3xl font-semibold text-brand">Organizers</h2>
+          <div className="mx-auto grid max-w-[49.5rem] justify-items-center gap-6 sm:grid-cols-2">
+            {organizers.map((person) => <TeamCard key={person.name} person={person} />)}
           </div>
         </section>
         <section aria-labelledby="advisors-heading" className="mb-16">

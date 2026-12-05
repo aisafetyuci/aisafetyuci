@@ -28,7 +28,7 @@ export const coffeeChats = [
   { name: 'Ivan', fullName: 'Ivan Shishkin', url: 'https://cal.com/ivanshishkin/quick-chat' },
   { name: 'Prema', fullName: 'Prema Suthaharan', url: 'https://cal.com/prema-suthaharan/coffee' },
   { name: 'Swaraag', fullName: 'Swaraag Sistla', url: 'https://cal.com/swaraag' },
-  { name: 'Ali', fullName: 'Ali Eldaoushy', url: 'https://cal.com/alieldaoushy/15min' },
+  { name: 'Ali', fullName: 'Ali Eldaoushy', url: 'https://cal.com/alieldaoushy/15min?user=alieldaoushy&overlayCalendar=true' },
 ]
 
 // Donald Bren Hall on the official UCI campus map.

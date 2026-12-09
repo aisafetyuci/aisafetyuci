@@ -64,7 +64,7 @@ function BoardCard({ person }: { person: TeamMember }) {
       <h3 className="text-xl font-semibold text-brand">
         <MemberName person={person} />
       </h3>
-      <p className="text-sm font-medium text-gray-500">{person.role}</p>
+      <p className="mt-2 rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-accent">{person.role}</p>
       {person.bio && <p className="mt-3 text-sm leading-relaxed text-gray-600">{person.bio}</p>}
       {coffeeChat && (
         <div className="mt-auto w-full pt-5">
@@ -97,7 +97,7 @@ function AdvisorCard({ person }: { person: TeamMember }) {
             </a>
           ) : person.name}
         </h3>
-        <p className="mt-2 text-sm font-medium text-brand-accent">{person.role}</p>
+        <p className="mt-2 rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-accent">{person.role}</p>
       </div>
       {person.bioPoints ? (
         <ul className="min-w-0 list-disc space-y-4 pl-5 text-base leading-relaxed text-gray-600 marker:text-brand-accent">

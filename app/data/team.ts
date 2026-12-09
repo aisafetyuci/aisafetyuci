@@ -29,7 +29,7 @@ export const board: TeamMember[] = [
     role: 'President',
     team: 'Operations and Communications',
     bio: 'Ivan is an honors CS student at UC Irvine who leads AISCI full-time as president. Previously, he was a software engineer and a researcher at the Digital Learning Lab at UC Irvine.',
-    image: '/images/team/ivan-shishkin-2026.jpg',
+    image: '/images/team/ivan-shishkin-2026-centered.jpg',
     website: 'https://www.ivanshishkin.com/',
   },
   {

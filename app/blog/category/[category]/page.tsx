@@ -55,7 +55,7 @@ export default async function CategoryPage({ params }: Props) {
           <p className="page-title" aria-hidden="true">Blog</p>
           <h1 className="sr-only">{category} posts</h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-gray-600">
-            Writing from our members on AI safety
+            Explainers, research notes, opinions, and recaps from our members.
           </p>
         </div>
       </div>

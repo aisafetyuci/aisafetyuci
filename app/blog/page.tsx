@@ -40,7 +40,7 @@ export default function BlogIndex() {
         <div className="page-header pb-6 sm:pb-6">
           <h1 className="page-title">Blog</h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-gray-600">
-            Writing from our members on AI safety
+            Explainers, research notes, opinions, and recaps from our members.
           </p>
         </div>
       </div>

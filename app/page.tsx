@@ -7,11 +7,13 @@ import MemberCollaborations from './components/MemberCollaborations'
 import HomeHero from './components/HomeHero'
 import ResearchBanner from './components/ResearchBanner'
 import HomeEvents from './components/HomeEvents'
+import HomeBlog from './components/HomeBlog'
 import { formatMonthDay, isUpcoming } from './data/events'
 import { meeting } from './data/links'
 import { programs, statusBadgeClasses, type Program } from './data/programs'
 import { upcomingResearchDeadline } from './data/research'
 import { getCalendar } from './lib/events'
+import { getAllPosts } from './lib/blog'
 import { isResearchRoundOpen } from './lib/research'
 
 const homeTitle = 'AI Safety Collective at Irvine'
@@ -51,6 +53,13 @@ const photos = [
   { src: '/images/community/bonfire.webp', alt: 'Students gathered around a bonfire in the evening' },
 ]
 
+// Same lead rule as /blog: the featured post (else the newest) first, then the two newest others.
+function homePosts() {
+  const posts = getAllPosts()
+  const lead = posts.find((post) => post.featured) ?? posts[0]
+  return lead ? [lead, ...posts.filter((post) => post !== lead).slice(0, 2)] : []
+}
+
 export default async function Home() {
   const { events, builtOn } = await getCalendar()
   const researchDeadline = upcomingResearchDeadline()
@@ -59,6 +68,7 @@ export default async function Home() {
     <main className="min-h-screen bg-white">
       <ResearchBanner />
       <HomeHero />
+      <HomeBlog posts={homePosts()} />
 
       <section id="events" aria-labelledby="events-heading" className="scroll-mt-16 py-16 sm:py-20">
         <div className="site-container">

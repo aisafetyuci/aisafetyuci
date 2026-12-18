@@ -5,7 +5,8 @@ import CategoryBadge from './CategoryBadge'
 
 // The whole card/row is one link; the category badge stays plain text so links don't nest.
 // `featured` is the large card at the top of /blog; otherwise one row in the post list.
-export default function PostCard({ post, featured = false }: { post: Post; featured?: boolean }) {
+export default function PostCard({ post, featured = false, headingLevel = 'h2' }: { post: Post; featured?: boolean; headingLevel?: 'h2' | 'h3' }) {
+  const FeaturedHeading = headingLevel
   if (featured) {
     return (
       <Link href={`/blog/${post.slug}`} className="surface-card interactive-card group grid overflow-hidden md:grid-cols-2">
@@ -16,7 +17,7 @@ export default function PostCard({ post, featured = false }: { post: Post; featu
         )}
         <div className={`flex min-w-0 flex-col p-6 sm:p-8 ${post.cover ? '' : 'md:col-span-2'}`}>
           <div><CategoryBadge category={post.category} /></div>
-          <h2 className="mt-3 text-2xl font-semibold leading-snug text-brand group-hover:text-brand-accent sm:text-3xl">{post.title}</h2>
+          <FeaturedHeading className="mt-3 break-words text-2xl font-semibold leading-snug text-brand group-hover:text-brand-accent sm:text-3xl">{post.title}</FeaturedHeading>
           <p className="mt-3 leading-relaxed text-gray-600">{post.summary}</p>
           <p className="mt-auto pt-4 text-sm text-gray-500">
             {post.authors.join(', ')}
@@ -38,7 +39,7 @@ export default function PostCard({ post, featured = false }: { post: Post; featu
           <span aria-hidden="true">·</span>
           <CategoryBadge category={post.category} />
         </p>
-        <h3 className="mt-2 text-xl font-semibold leading-snug text-brand transition-colors group-hover:text-brand-accent">
+        <h3 className="mt-2 break-words text-xl font-semibold leading-snug text-brand transition-colors group-hover:text-brand-accent">
           {post.title}
         </h3>
         <p className="mt-2 leading-relaxed text-gray-600">{post.summary}</p>

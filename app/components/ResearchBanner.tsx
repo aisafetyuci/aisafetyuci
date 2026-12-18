@@ -13,7 +13,7 @@ export default function ResearchBanner() {
       <div className="site-container py-2.5 text-center text-sm leading-relaxed">
         We’re taking applications for student research projects in AI safety. No research experience needed.
         {deadline && <> Apply by <time dateTime={deadline.date}>{deadline.label}</time>.</>}{' '}
-        <Link href="/research" className="whitespace-nowrap font-semibold underline underline-offset-2 hover:text-white/80">
+        <Link href="/research" className="whitespace-nowrap font-semibold underline underline-offset-2 hover:text-white/80 focus-visible:outline-white">
           Browse projects <span aria-hidden="true">→</span>
         </Link>
       </div>

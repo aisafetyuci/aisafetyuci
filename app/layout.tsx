@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { DM_Sans } from 'next/font/google'
 import './globals.css'
 import Navigation from './components/Navigation'
+import BlogBanner from './components/BlogBanner'
 import Footer from './components/Footer'
 import StructuredData from './components/StructuredData'
 import { getAllPosts } from './lib/blog'
@@ -80,6 +81,7 @@ export default function RootLayout({
         <StructuredData />
       </head>
       <body className={dmSans.className}>
+        <BlogBanner />
         <Navigation {...navProps} />
         {children}
         <Footer />

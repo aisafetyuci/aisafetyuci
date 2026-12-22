@@ -54,7 +54,7 @@ export const board: TeamMember[] = [
     team: 'Incubator and Research',
     bio: 'Swaraag is working on building value generalization into current LLMs. He leads AISCI’s Incubator and Research team and its technical research initiatives.',
     image: '/images/team/swaraag-sistla.jpg',
-    website: 'https://www.linkedin.com/in/swaraagsistla',
+    website: 'https://swaraagsistla.com/',
   },
   {
     name: 'Ali Eldaoushy',

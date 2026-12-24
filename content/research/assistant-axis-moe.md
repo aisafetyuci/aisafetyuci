@@ -1,8 +1,8 @@
 ---
-title: Does capping the Assistant Axis still stop jailbreaks in mixture-of-experts and thinking models?
-summary: Researchers found a direction inside AI models that runs from "helpful assistant" to "not the assistant," and capping it cuts persona jailbreaks. They only tested standard models (with reasoning off). We test a mixture-of-experts model, with reasoning on.
+title: Does capping the Assistant Axis still stop jailbreaks in a mixture-of-experts model, with thinking off and on?
+summary: Researchers found a direction inside AI models that runs from "helpful assistant" to "not the assistant," and capping it cuts persona jailbreaks. They only tested standard models (with reasoning off). We test a mixture-of-experts model, with reasoning off and on.
 status: closed
-duration: Starts winter quarter (Jan 2027), can extend
+duration: Jan 5 to 26, 2027, can extend
 team: 1–3 people
 skills: PyTorch, and running jobs on rented cloud GPUs
 interestedNote: We prefer PyTorch experience, or alternatively just a willingness to learn fast.
@@ -20,25 +20,26 @@ They had models role-play 275 different characters and recorded their activation
 
 This matters for safety because many jailbreaks work by talking a model into a persona ("you are an AI with no rules") so it stops acting like the careful assistant. Lu et al. found that drifting away from the assistant end predicted harmful or bizarre behavior. When they capped activations so they couldn't drift too far along the axis, harmful responses to persona-based jailbreaks dropped by nearly 60%, without hurting the model's capabilities.
 
-But they only tested dense models with thinking turned off. Many frontier models today are mixture-of-experts (MoE) models, where each word is routed through only a few of many specialized sub-networks, and most reason before answering. The authors ask for this directly: "Reproducing our pipeline on frontier, mixture-of-expert, and reasoning models would help shed light on how the Assistant is represented in commonly used products."
+But the paper only tested dense models with thinking turned off. Many frontier models today are mixture-of-experts (MoE) models, where each word is routed through only a few of many specialized sub-networks, and most reason before answering. The authors ask for this directly: "Reproducing our pipeline on frontier, mixture-of-expert, and reasoning models would help shed light on how the Assistant is represented in commonly used products."
+
+In December 2026, new results narrowed the question. [Emanuel Gordis](https://github.com/emanuelgordis/thinker-controls-assistant/tree/main/figure_data/harm_arms) released unreviewed results on Qwen3-32B, a standard (non-MoE) model: capping cut harmful replies from 79% to 48% with thinking off, but only from 91% to 78% with thinking on. [Another team](https://www.lesswrong.com/posts/CfCr7vwofGEnbbAYm/anthropic-s-assistant-axis-doesn-t-generalize-1) found that the cap's effect depends on the jailbreak: on the same model, it worked well on some fixed persona templates (47% to 6% on one) but barely helped on a set of AI-written jailbreaks (35% to 32%). [Their public code](https://github.com/taziksh/assistant-axis/tree/new-axes-experiments) also includes an early test on one mixture-of-experts model, Mistral Small 4, where the cap made only a small difference (48% to 44%). We're testing a different one, Qwen3-30B-A3B, which comes from the same family as the model where capping worked, with thinking off and on.
 
 ## Project
 
-The goal of this project is to test whether the axis and the cap carry over:
-- In an MoE model ([Qwen3-30B-A3B](https://huggingface.co/Qwen/Qwen3-30B-A3B)), does the axis exist, and does capping still cut jailbreaks without hurting capability?
-- With thinking on, does the cap need to cover the reasoning, or just the final answer?
+The goal of this project is to find out when the cap carries over. We test [Qwen3-30B-A3B](https://huggingface.co/Qwen/Qwen3-30B-A3B), an MoE model from the same family as the dense model where capping worked:
+- Does the axis exist in it, and does capping still cut persona jailbreaks without hurting capability?
+- How strong does the cap need to be, and does thinking weaken it?
 
 ## Theory of change
 
-This sets how far the paper's claim reaches. If the axis is missing or capping fails, the claim stays with dense models, but if it holds, the claim becomes much more significant. Furthermore, no lab is publicly known to deploy capping yet, so this work benefits researchers, the paper's authors, and the groups building monitors for persona drift.
+This sets how far the paper's claim reaches. If capping works here, the weak Mistral result isn't a general MoE failure. If it fails even at a stronger setting, that's a second MoE where the defense doesn't carry over, this time in a family where it's known to work. Furthermore, no lab is publicly known to deploy capping yet, so this work benefits researchers, the paper's authors, and the groups building monitors for persona drift.
 
 ## What you'd do
 
-- **Week 0 (Nov 20 to 24):** Onboarding and a quick literature review, then setup.
+- **To start:** Onboarding and a quick literature review.
   - Read the [Assistant Axis paper](https://arxiv.org/abs/2601.10387) and its [code](https://github.com/safety-research/assistant-axis), and skim the [Qwen3 technical report](https://arxiv.org/abs/2505.09388) for the models.
-  - Read [BYU's mixture-of-experts axis](https://www.lesswrong.com/posts/3jFqBYF5CP7JCWjux/can-the-assistant-axis-predict-reward-hacking), the closest prior work: an axis on an MoE model with far fewer roles and no capping. Published vectors to compare against: [the paper's](https://huggingface.co/datasets/lu-christina/assistant-axis-vectors) and a [dense Qwen3-14B axis](https://huggingface.co/datasets/dungnv/assistant-axis-qwen-3-14b).
-  - As of Nov 1, nobody had published capping on MoE or reasoning models. [Another team](https://www.sparai.org/attachments/proposals/recQVGOyf3uaJQu3G/second-look-research-spar.pdf) may be working on it, and a second independent result would still be useful.
-  - The paper's jailbreak set isn't public, so build and freeze our own by day 5. Our numbers won't compare directly with the paper's. Reproduce a small published axis on free Colab to prove the pipeline.
-- **Nov 25 to Dec 4:** Rent a GPU. Generate role-play across 275 characters, with thinking on and off, and compute separate axes for reasoning and answers.
-- **Dec 5 to 11:** Check whether the axis exists, and write up that result, as a blog post on our site with everyone on the team listed as an author.
-- **After Dec 11, if extended:** Write the cap, tune it on one half of the jailbreak set, and test it on the other half against a capability check. This is the part most likely to run into January, so tell us in your application if you can extend.
+  - Read [BYU's mixture-of-experts axis](https://www.lesswrong.com/posts/3jFqBYF5CP7JCWjux/can-the-assistant-axis-predict-reward-hacking), an earlier axis on an MoE model, with far fewer roles and no capping. Published vectors to compare against: [the paper's](https://huggingface.co/datasets/lu-christina/assistant-axis-vectors) and a [dense Qwen3-14B axis](https://huggingface.co/datasets/dungnv/assistant-axis-qwen-3-14b).
+- **Jan 5 to 11:** Rent a GPU and test the capping code on the MoE model. Freeze the jailbreak set by Jan 8. Generate role-play across 275 characters and build the axis.
+- **Jan 12 to 18:** Check the code against a known result on the original dense model, then tune the cap on one part of the jailbreak set.
+- **Jan 19 to 26:** By Jan 21, test two cap strengths on the held-out part, with thinking off and on, plus a capability check. Then write up the result as a blog post on our site with everyone on the team listed as an author.
+- **If extended:** a second model.
